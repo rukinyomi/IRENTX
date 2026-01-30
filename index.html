@@ -409,14 +409,52 @@
                     <form id="loginForm">
                         <div class="mb-3">
                             <label class="form-label">Email / Nomor HP</label>
-                            <input type="text" class="form-control" required>
+                            <input type="text" class="form-control" id="loginEmail" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Password</label>
-                            <input type="password" class="form-control" required>
+                            <input type="password" class="form-control" id="loginPassword" required>
                         </div>
                         <button type="submit" class="btn btn-rent w-100">Login</button>
-                        <p class="text-center mt-3 mb-0">Belum punya akun? <a href="#" class="text-primary">Daftar sekarang</a></p>
+                        <p class="text-center mt-3 mb-0">Belum punya akun? <a href="#" class="text-primary" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Daftar sekarang</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Daftar Akun irentx</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="registerName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="registerEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nomor HP</label>
+                            <input type="tel" class="form-control" id="registerPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="registerPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Konfirmasi Password</label>
+                            <input type="password" class="form-control" id="registerConfirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-rent w-100">Daftar</button>
+                        <p class="text-center mt-3 mb-0">Sudah punya akun? <a href="#" class="text-primary" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Login sekarang</a></p>
                     </form>
                 </div>
             </div>
@@ -472,6 +510,160 @@
                             <i class="fas fa-cart-plus"></i> Tambah ke Keranjang
                         </button>
                     </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Checkout & Pembayaran</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <!-- Order Summary -->
+                        <div class="col-md-8">
+                            <h6 class="mb-3">Informasi Pengiriman</h6>
+                            <form id="checkoutForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Nama Lengkap</label>
+                                        <input type="text" class="form-control" id="checkoutName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Nomor HP</label>
+                                        <input type="tel" class="form-control" id="checkoutPhone" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Alamat Lengkap</label>
+                                    <textarea class="form-control" id="checkoutAddress" rows="3" placeholder="Masukkan alamat lengkap pengiriman" required></textarea>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Kota</label>
+                                        <input type="text" class="form-control" id="checkoutCity" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Kode Pos</label>
+                                        <input type="text" class="form-control" id="checkoutPostalCode" required>
+                                    </div>
+                                </div>
+
+                                <h6 class="mb-3 mt-4">Metode Pembayaran</h6>
+                                <div class="mb-3">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="transfer" value="transfer" checked>
+                                        <label class="form-check-label" for="transfer">
+                                            <i class="fas fa-university"></i> Transfer Bank
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="ewallet" value="ewallet">
+                                        <label class="form-check-label" for="ewallet">
+                                            <i class="fas fa-mobile-alt"></i> E-Wallet (GoPay, OVO, Dana)
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="cod">
+                                        <label class="form-check-label" for="cod">
+                                            <i class="fas fa-hand-holding-usd"></i> Bayar di Tempat (COD)
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Catatan Tambahan (Opsional)</label>
+                                    <textarea class="form-control" id="checkoutNotes" rows="2" placeholder="Catatan khusus untuk pengiriman atau penyewaan"></textarea>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="col-md-4">
+                            <div class="card border-primary">
+                                <div class="card-header bg-primary text-white">
+                                    <h6 class="mb-0">Ringkasan Pesanan</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div id="checkoutItems"></div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Subtotal:</span>
+                                        <span id="checkoutSubtotal">Rp 0</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Biaya Pengiriman:</span>
+                                        <span id="checkoutShipping">Rp 0</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Asuransi:</span>
+                                        <span id="checkoutInsurance">Rp 0</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between fw-bold">
+                                        <span>Total:</span>
+                                        <span id="checkoutTotal" class="text-primary">Rp 0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-rent w-100 mt-3" onclick="processPayment()">
+                                <i class="fas fa-credit-card"></i> Bayar Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div class="modal fade" id="paymentSuccessModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle"></i> Pembayaran Berhasil!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h5>Terima Kasih!</h5>
+                    <p class="text-muted">Pesanan Anda telah berhasil diproses</p>
+                    <div class="alert alert-info">
+                        <strong>Nomor Pesanan: <span id="orderNumber"></span></strong><br>
+                        <small>Simpan nomor pesanan ini untuk tracking</small>
+                    </div>
+                    <p>Tim kami akan segera memproses pesanan Anda dan menghubungi untuk konfirmasi pengiriman.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-primary" onclick="viewOrderHistory()">
+                        <i class="fas fa-history"></i> Lihat Riwayat Pesanan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order History Modal -->
+    <div class="modal fade" id="orderHistoryModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Riwayat Pesanan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="orderHistoryContent"></div>
                 </div>
             </div>
         </div>
@@ -557,14 +749,108 @@ const products = [
 
 let cart = [];
 let currentProduct = null;
+let users = [];
+let currentUser = null;
+let orders = [];
 
+// User Management Functions
+function loadUsers() {
+    const saved = localStorage.getItem('irentxUsers');
+    if (saved) {
+        users = JSON.parse(saved);
+    }
+}
 
+function saveUsers() {
+    localStorage.setItem('irentxUsers', JSON.stringify(users));
+}
 
-        // Initialize
+function registerUser(name, email, phone, password) {
+    // Check if email already exists
+    if (users.find(user => user.email === email)) {
+        return { success: false, message: 'Email sudah terdaftar!' };
+    }
+
+    const newUser = {
+        id: Date.now(),
+        name,
+        email,
+        phone,
+        password,
+        createdAt: new Date().toISOString()
+    };
+
+    users.push(newUser);
+    saveUsers();
+    return { success: true, message: 'Akun berhasil dibuat!' };
+}
+
+function loginUser(identifier, password) {
+    const user = users.find(user =>
+        (user.email === identifier || user.phone === identifier) && user.password === password
+    );
+
+    if (user) {
+        currentUser = user;
+        localStorage.setItem('irentxCurrentUser', JSON.stringify(user));
+        updateNavbar();
+        return { success: true, message: 'Login berhasil!' };
+    } else {
+        return { success: false, message: 'Email/Nomor HP atau password salah!' };
+    }
+}
+
+function logoutUser() {
+    currentUser = null;
+    localStorage.removeItem('irentxCurrentUser');
+    updateNavbar();
+}
+
+function updateNavbar() {
+    const navbarNav = document.getElementById('navbarNav');
+    const loginBtn = navbarNav.querySelector('.btn-login');
+
+    if (currentUser) {
+        // User is logged in
+        loginBtn.outerHTML = `
+            <div class="dropdown">
+                <button class="btn btn-login dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-user"></i> ${currentUser.name}
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        `;
+    } else {
+        // User is not logged in
+        if (!loginBtn) {
+            const navItems = navbarNav.querySelector('.navbar-nav');
+            navItems.insertAdjacentHTML('beforeend', `
+                <li class="nav-item">
+                    <button class="btn btn-login" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                </li>
+            `);
+        }
+    }
+}
+
+// Initialize
         window.onload = function() {
+            loadUsers();
+            loadOrders();
             loadProducts();
             loadCart();
             updateCartCount();
+
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('irentxCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateNavbar();
+            }
         };
 
         // Load Products
@@ -732,11 +1018,199 @@ let currentProduct = null;
 
         // Checkout
         function checkout() {
+            if (!currentUser) {
+                alert('Silakan login terlebih dahulu untuk melanjutkan checkout!');
+                new bootstrap.Modal(document.getElementById('loginModal')).show();
+                return;
+            }
+
             if (cart.length === 0) {
                 alert('Keranjang masih kosong!');
                 return;
             }
-            alert('Fitur checkout akan segera hadir! Total pembayaran: Rp ' + cart.reduce((sum, item) => sum + item.total, 0).toLocaleString('id-ID'));
+
+            // Pre-fill checkout form with user data
+            document.getElementById('checkoutName').value = currentUser.name;
+            document.getElementById('checkoutPhone').value = currentUser.phone;
+
+            // Load checkout items
+            loadCheckoutItems();
+
+            // Show checkout modal
+            bootstrap.Modal.getInstance(document.getElementById('cartModal')).hide();
+            new bootstrap.Modal(document.getElementById('checkoutModal')).show();
+        }
+
+        // Load Checkout Items
+        function loadCheckoutItems() {
+            const container = document.getElementById('checkoutItems');
+            const subtotal = cart.reduce((sum, item) => sum + item.total, 0);
+            const shipping = subtotal > 500000 ? 0 : 25000; // Free shipping for orders > 500k
+            const insurance = Math.round(subtotal * 0.02); // 2% insurance
+            const total = subtotal + shipping + insurance;
+
+            container.innerHTML = cart.map(item => `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <small class="fw-bold">${item.product.name}</small><br>
+                        <small class="text-muted">${item.startDate} s/d ${item.endDate} (${item.days} hari)</small>
+                    </div>
+                    <small class="fw-bold">Rp ${item.total.toLocaleString('id-ID')}</small>
+                </div>
+            `).join('');
+
+            document.getElementById('checkoutSubtotal').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+            document.getElementById('checkoutShipping').textContent = shipping === 0 ? 'Gratis' : `Rp ${shipping.toLocaleString('id-ID')}`;
+            document.getElementById('checkoutInsurance').textContent = `Rp ${insurance.toLocaleString('id-ID')}`;
+            document.getElementById('checkoutTotal').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        // Process Payment
+        function processPayment() {
+            // Validate form
+            const name = document.getElementById('checkoutName').value.trim();
+            const phone = document.getElementById('checkoutPhone').value.trim();
+            const address = document.getElementById('checkoutAddress').value.trim();
+            const city = document.getElementById('checkoutCity').value.trim();
+            const postalCode = document.getElementById('checkoutPostalCode').value.trim();
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const notes = document.getElementById('checkoutNotes').value.trim();
+
+            if (!name || !phone || !address || !city || !postalCode) {
+                alert('Mohon lengkapi semua informasi pengiriman!');
+                return;
+            }
+
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + item.total, 0);
+            const shipping = subtotal > 500000 ? 0 : 25000;
+            const insurance = Math.round(subtotal * 0.02);
+            const total = subtotal + shipping + insurance;
+
+            // Generate order number
+            const orderNumber = 'IRX' + Date.now();
+
+            // Create order object
+            const order = {
+                id: orderNumber,
+                userId: currentUser.id,
+                userName: name,
+                userPhone: phone,
+                shippingAddress: {
+                    address,
+                    city,
+                    postalCode
+                },
+                items: cart.map(item => ({
+                    productId: item.product.id,
+                    productName: item.product.name,
+                    startDate: item.startDate,
+                    endDate: item.endDate,
+                    days: item.days,
+                    price: item.total
+                })),
+                paymentMethod,
+                notes,
+                subtotal,
+                shipping,
+                insurance,
+                total,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+
+            // Save order
+            saveOrder(order);
+
+            // Clear cart
+            cart = [];
+            saveCart();
+            updateCartCount();
+
+            // Show success modal
+            document.getElementById('orderNumber').textContent = orderNumber;
+            bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+            new bootstrap.Modal(document.getElementById('paymentSuccessModal')).show();
+        }
+
+        // Save Order
+        function saveOrder(order) {
+            const saved = localStorage.getItem('irentxOrders');
+            if (saved) {
+                orders = JSON.parse(saved);
+            }
+            orders.push(order);
+            localStorage.setItem('irentxOrders', JSON.stringify(orders));
+        }
+
+        // View Order History
+        function viewOrderHistory() {
+            const userOrders = orders.filter(order => order.userId === currentUser.id);
+
+            if (userOrders.length === 0) {
+                document.getElementById('orderHistoryContent').innerHTML = `
+                    <div class="text-center text-muted">
+                        <i class="fas fa-shopping-bag fa-3x mb-3"></i>
+                        <p>Belum ada riwayat pesanan</p>
+                    </div>
+                `;
+            } else {
+                document.getElementById('orderHistoryContent').innerHTML = userOrders.reverse().map(order => `
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong>Order #${order.id}</strong>
+                                <span class="badge bg-${order.status === 'pending' ? 'warning' : order.status === 'processing' ? 'info' : 'success'}">
+                                    ${order.status === 'pending' ? 'Menunggu' : order.status === 'processing' ? 'Diproses' : 'Selesai'}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h6>Detail Pesanan:</h6>
+                                    ${order.items.map(item => `
+                                        <div class="mb-2">
+                                            <small class="fw-bold">${item.productName}</small><br>
+                                            <small class="text-muted">${item.startDate} s/d ${item.endDate} (${item.days} hari)</small>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-end">
+                                        <small>Subtotal: Rp ${order.subtotal.toLocaleString('id-ID')}</small><br>
+                                        <small>Pengiriman: ${order.shipping === 0 ? 'Gratis' : 'Rp ' + order.shipping.toLocaleString('id-ID')}</small><br>
+                                        <small>Asuransi: Rp ${order.insurance.toLocaleString('id-ID')}</small><br>
+                                        <strong>Total: Rp ${order.total.toLocaleString('id-ID')}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <small><strong>Metode Pembayaran:</strong> ${order.paymentMethod === 'transfer' ? 'Transfer Bank' : order.paymentMethod === 'ewallet' ? 'E-Wallet' : 'Bayar di Tempat'}</small><br>
+                                    <small><strong>Tanggal Pesan:</strong> ${new Date(order.createdAt).toLocaleDateString('id-ID')}</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <small><strong>Alamat Pengiriman:</strong></small><br>
+                                    <small>${order.shippingAddress.address}, ${order.shippingAddress.city} ${order.shippingAddress.postalCode}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            bootstrap.Modal.getInstance(document.getElementById('paymentSuccessModal')).hide();
+            new bootstrap.Modal(document.getElementById('orderHistoryModal')).show();
+        }
+
+        // Load Orders
+        function loadOrders() {
+            const saved = localStorage.getItem('irentxOrders');
+            if (saved) {
+                orders = JSON.parse(saved);
+            }
         }
 
         // Contact Form
@@ -749,8 +1223,54 @@ let currentProduct = null;
         // Login Form
         document.getElementById('loginForm')?.addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Fitur login akan segera hadir!');
-            bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+
+            const identifier = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const result = loginUser(identifier, password);
+
+            if (result.success) {
+                alert(result.message);
+                bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+                this.reset();
+            } else {
+                alert(result.message);
+            }
+        });
+
+        // Register Form
+        document.getElementById('registerForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            // Validate password confirmation
+            if (password !== confirmPassword) {
+                alert('Password dan konfirmasi password tidak cocok!');
+                return;
+            }
+
+            // Validate password length
+            if (password.length < 6) {
+                alert('Password minimal 6 karakter!');
+                return;
+            }
+
+            const result = registerUser(name, email, phone, password);
+
+            if (result.success) {
+                alert(result.message + ' Silakan login dengan akun Anda.');
+                bootstrap.Modal.getInstance(document.getElementById('registerModal')).hide();
+                this.reset();
+                // Switch to login modal
+                new bootstrap.Modal(document.getElementById('loginModal')).show();
+            } else {
+                alert(result.message);
+            }
         });
 
         // Scroll to Products
